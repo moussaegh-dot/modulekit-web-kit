@@ -1,21 +1,21 @@
 /* ============================================================
    MODULEKIT — NAVIGATION ITEM
+   Style de la maquette : survol gris, actif orange doux + texte
+   orange foncé. Piloté par les variables --sidebar-*.
    ============================================================ */
 
 
-/* ============================================================
-   1. ÉLÉMENT DE NAVIGATION
-   ============================================================ */
+/* 1. ÉLÉMENT DE NAVIGATION */
 
 .sidebar-navigation-item {
   display: flex !important;
   align-items: center;
   width: 100%;
 
-  min-height: 44px;
+  min-height: 42px;
 
-  margin-bottom: 3px;
-  padding: 8px 10px !important;
+  margin-bottom: 0;
+  padding: 7px 10px !important;
 
   border: 0 !important;
   border-radius: var(--radius-md) !important;
@@ -28,48 +28,47 @@
 
   font-family: var(--font-ui);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 
-/* ============================================================
-   2. CONTENU
-   ============================================================ */
+/* 2. CONTENU */
 
 .sidebar-navigation-content {
   display: flex;
   align-items: center;
 
   width: 100%;
-
   min-width: 0;
 
   gap: 10px;
 }
 
 
-/* ============================================================
-   3. ICÔNE
-   ============================================================ */
+/* 3. ICÔNE */
 
 .sidebar-icon-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
 
   flex-shrink: 0;
 
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .sidebar-icon {
@@ -77,9 +76,7 @@
 }
 
 
-/* ============================================================
-   4. LABEL
-   ============================================================ */
+/* 4. LABEL */
 
 .sidebar-navigation-label {
   flex: 1;
@@ -93,53 +90,46 @@
 }
 
 
-/* ============================================================
-   5. HOVER
-   ============================================================ */
+/* 5. HOVER */
 
 .sidebar-navigation-item:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: var(--sidebar-hover-bg) !important;
 
-  color: var(--sidebar-text-active) !important;
+  color: var(--text) !important;
+
+  text-decoration: none;
 }
 
 .sidebar-navigation-item:hover .sidebar-icon-wrapper {
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 
-/* ============================================================
-   6. ÉLÉMENT ACTIF
-   ============================================================ */
+/* 6. ÉLÉMENT ACTIF */
 
 .sidebar-navigation-item.active {
-  background: rgba(15, 118, 110, 0.30) !important;
+  background: var(--sidebar-active-bg) !important;
 
   color: var(--sidebar-text-active) !important;
-
-  box-shadow:
-    inset 3px 0 0 var(--accent);
 }
 
 .sidebar-navigation-item.active .sidebar-icon-wrapper {
-  background: rgba(15, 118, 110, 0.45);
+  background: var(--sidebar-active-icon-bg);
 
-  color: var(--accent);
+  color: var(--primary-ink);
 }
 
 .sidebar-navigation-item.active .sidebar-navigation-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 
-/* ============================================================
-   7. NAVIGATION COLLAPSÉE
-   ============================================================ */
+/* 7. NAVIGATION COLLAPSÉE */
 
 .sidebar-navigation-item.collapsed {
   justify-content: center;
 
-  padding: 7px !important;
+  padding: 6px !important;
 }
 
 .sidebar-navigation-item.collapsed
@@ -154,18 +144,14 @@
 }
 
 
-/* ============================================================
-   8. GROUPES
-   ============================================================ */
+/* 8. GROUPES */
 
 .sidebar-group {
   width: 100%;
 }
 
 
-/* ============================================================
-   9. EN-TÊTE DU GROUPE
-   ============================================================ */
+/* 9. EN-TÊTE DU GROUPE */
 
 .sidebar-group-header {
   display: flex;
@@ -174,10 +160,10 @@
 
   width: 100%;
 
-  min-height: 44px;
+  min-height: 42px;
 
-  margin-bottom: 3px;
-  padding: 8px 10px;
+  margin-bottom: 0;
+  padding: 7px 10px;
 
   border: 0;
   border-radius: var(--radius-md);
@@ -188,50 +174,46 @@
 
   font-family: var(--font-ui);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .sidebar-group-header:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--sidebar-hover-bg);
 
-  color: var(--sidebar-text-active);
+  color: var(--text);
 }
 
 .sidebar-group-header:hover
 .sidebar-icon-wrapper {
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 
-/* ============================================================
-   10. GROUPE OUVERT
-   ============================================================ */
+/* 10. GROUPE OUVERT */
 
 .sidebar-group-header.expanded {
-  background: rgba(255, 255, 255, 0.04);
-
-  color: var(--sidebar-text-active);
+  color: var(--text);
 }
 
 .sidebar-group-header.expanded
 .sidebar-icon-wrapper {
-  color: var(--accent);
+  color: var(--primary-ink);
 }
 
 
-/* ============================================================
-   11. GROUPE COLLAPSÉ
-   ============================================================ */
+/* 11. GROUPE COLLAPSÉ */
 
 .sidebar-group-header.collapsed {
   justify-content: center;
 
-  padding: 7px;
+  padding: 6px;
 }
 
 .sidebar-group-header.collapsed
@@ -246,36 +228,32 @@
 }
 
 
-/* ============================================================
-   12. CHEVRON
-   ============================================================ */
+/* 12. CHEVRON */
 
 .sidebar-chevron {
   flex-shrink: 0;
 
   margin-left: 8px;
 
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
 
   font-size: 10px;
 
-  transition: var(--transition);
+  transition: transform 0.2s ease, color 0.15s ease;
 }
 
 .sidebar-group-header:hover .sidebar-chevron {
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 
-/* ============================================================
-   13. SOUS-MENUS
-   ============================================================ */
+/* 13. SOUS-MENUS — guide vertical fin */
 
 .sidebar-children {
   position: relative;
 
-  margin: 2px 0 6px 16px;
-  padding-left: 13px;
+  margin: 2px 0 6px 25px;
+  padding-left: 10px;
 }
 
 .sidebar-children::before {
@@ -289,46 +267,33 @@
 
   width: 1px;
 
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--sidebar-divider);
 }
-
-
-/*
- * Les sous-éléments sont légèrement plus discrets.
- */
 
 .sidebar-children
 .sidebar-navigation-item {
-  min-height: 40px;
+  min-height: 38px;
 
-  font-size: 12px;
+  font-size: 13px;
 }
 
 
-/* ============================================================
-   14. RESPONSIVE
-   ============================================================ */
+/* 14. RESPONSIVE — cibles tactiles plus grandes */
 
 @media (max-width: 991.98px) {
 
-  .sidebar-navigation-item {
-    min-height: 46px;
-  }
-
+  .sidebar-navigation-item,
   .sidebar-group-header {
     min-height: 46px;
   }
-
 }
 
 
-/* ============================================================
-   15. ACCESSIBILITÉ
-   ============================================================ */
+/* 15. ACCESSIBILITÉ */
 
 .sidebar-navigation-item:focus-visible,
 .sidebar-group-header:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-outline);
 
-  outline-offset: 2px;
+  outline-offset: -2px;
 }

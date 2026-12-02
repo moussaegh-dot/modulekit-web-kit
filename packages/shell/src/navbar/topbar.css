@@ -3,9 +3,7 @@
    ============================================================ */
 
 
-/* ============================================================
-   1. TOPBAR
-   ============================================================ */
+/* 1. TOPBAR */
 
 .eg-topbar {
   position: sticky;
@@ -14,56 +12,50 @@
   z-index: 1030;
 
   width: 100%;
-  min-height: 68px;
+  min-height: var(--navbar-height);
 
   padding: 0 !important;
 
   background: var(--bg-card) !important;
 
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: none !important;
 }
 
 
-/* ============================================================
-   2. CONTAINER
-   ============================================================ */
+/* 2. CONTAINER */
 
 .eg-topbar-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  min-height: 68px;
+  min-height: var(--navbar-height);
 
-  padding: 0 var(--spacing-6);
+  padding: 0 28px;
 }
 
 
-/* ============================================================
-   3. LEFT
-   ============================================================ */
+/* 3. LEFT */
 
 .eg-topbar-left {
   display: flex;
   align-items: center;
 
-  gap: var(--spacing-4);
+  gap: var(--spacing-3);
 }
 
 
-/* ============================================================
-   4. SIDEBAR TOGGLE
-   ============================================================ */
+/* 4. SIDEBAR TOGGLE */
 
 .eg-topbar-toggle {
   display: flex !important;
   align-items: center;
   justify-content: center;
 
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 
   margin: 0 !important;
   padding: 0 !important;
@@ -77,29 +69,28 @@
 
   box-shadow: none !important;
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .eg-topbar-toggle:hover {
-  border-color: var(--primary) !important;
+  border-color: var(--border-strong) !important;
 
-  background: var(--primary-subtle) !important;
+  background: var(--bg-hover) !important;
 
-  color: var(--primary) !important;
-
-  transform: translateY(-1px);
+  color: var(--text) !important;
 }
 
 .eg-topbar-toggle:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-outline);
 
   outline-offset: 2px;
 }
 
 
-/* ============================================================
-   5. BRAND
-   ============================================================ */
+/* 5. BRAND */
 
 .eg-topbar-brand {
   display: flex;
@@ -110,12 +101,12 @@
   color: var(--text);
 
   text-decoration: none;
-
-  transition: var(--transition);
 }
 
 .eg-topbar-brand:hover {
-  color: var(--primary);
+  color: var(--text);
+
+  text-decoration: none;
 }
 
 .eg-topbar-brand-icon {
@@ -123,46 +114,39 @@
   align-items: center;
   justify-content: center;
 
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
 
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 
-  background: var(--accent-gradient);
+  background: var(--primary);
 
   color: var(--text-inverse);
 
-  font-size: 16px;
-
-  box-shadow:
-    0 5px 14px rgba(229, 154, 40, 0.18);
+  font-size: 14px;
 }
 
 .eg-topbar-brand-text {
   font-family: var(--font-heading);
 
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
 
-  letter-spacing: -0.2px;
+  letter-spacing: -0.01em;
 }
 
 
-/* ============================================================
-   6. RIGHT
-   ============================================================ */
+/* 6. RIGHT */
 
 .eg-topbar-right {
   display: flex;
   align-items: center;
 
-  gap: var(--spacing-3);
+  gap: var(--spacing-2);
 }
 
 
-/* ============================================================
-   7. ACTION BUTTON
-   ============================================================ */
+/* 7. ACTION BUTTON */
 
 .eg-topbar-action {
   position: relative;
@@ -171,8 +155,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 
   padding: 0;
 
@@ -185,55 +169,54 @@
 
   cursor: pointer;
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .eg-topbar-action:hover {
-  background: var(--primary-subtle);
+  background: var(--bg-hover);
 
-  color: var(--primary);
+  color: var(--text);
 }
 
 .eg-topbar-action:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-outline);
 
   outline-offset: 2px;
 }
 
 
-/* ============================================================
-   8. NOTIFICATION BADGE
-   ============================================================ */
+/* 8. NOTIFICATION BADGE */
 
 .eg-topbar-notification-badge {
   position: absolute;
 
   top: 2px;
-  right: 1px;
+  right: 0;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 17px;
-  height: 17px;
+  min-width: 18px;
+  height: 18px;
 
-  padding: 0 4px;
+  padding: 0 5px;
 
   border: 2px solid var(--bg-card);
 
-  background: var(--accent) !important;
+  background: var(--primary) !important;
 
   color: var(--text-inverse);
 
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
+  line-height: 1;
 }
 
 
-/* ============================================================
-   9. PROFILE
-   ============================================================ */
+/* 9. PROFILE */
 
 .eg-topbar-profile {
   display: flex !important;
@@ -241,92 +224,87 @@
 
   gap: 10px;
 
-  padding: 5px 8px 5px 5px !important;
+  padding: 4px 10px 4px 4px !important;
 
+  border: 1px solid transparent !important;
   border-radius: var(--radius-full);
 
   background: transparent !important;
 
+  box-shadow: none !important;
+
   color: var(--text);
+
+  text-transform: none !important;
 
   cursor: pointer;
 
-  transition: var(--transition);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.eg-topbar-profile:hover {
-  background: var(--primary-subtle) !important;
+.eg-topbar-profile:hover,
+.eg-topbar-profile:focus {
+  border-color: var(--border) !important;
+
+  background: var(--bg-hover) !important;
 }
 
 
-/* ============================================================
-   10. AVATAR
-   ============================================================ */
+/* 10. AVATAR — pastille orange douce (maquette) */
 
 .eg-topbar-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
 
   flex-shrink: 0;
 
+  overflow: hidden;
+
   border-radius: 50%;
 
-  background: var(--primary-gradient);
+  background: var(--primary-light);
 
-  color: var(--text-inverse);
+  color: var(--primary-ink);
 
   font-family: var(--font-heading);
 
-  font-size: 14px;
-  font-weight: 700;
-
-  box-shadow: var(--shadow-primary);
-}
-.eg-topbar-avatar {
-    overflow: hidden;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .eg-topbar-avatar-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .eg-topbar-avatar-initial {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
-.eg-topbar-dropdown-avatar {
-    overflow: hidden;
-}
 
-.eg-topbar-dropdown-avatar-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* ============================================================
-   11. USER INFO
-   ============================================================ */
+/* 11. USER INFO */
 
 .eg-topbar-user-info {
   display: flex;
   flex-direction: column;
 
-  min-width: 100px;
+  min-width: 96px;
 
   line-height: 1.2;
+
+  text-align: left;
 }
 
 .eg-topbar-user-name {
@@ -334,7 +312,7 @@
 
   color: var(--text);
 
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 
   white-space: nowrap;
@@ -342,51 +320,47 @@
 }
 
 .eg-topbar-user-role {
-  margin-top: 3px;
+  margin-top: 2px;
+
+  color: var(--text-muted);
+
+  font-size: 11px;
+
+  text-transform: capitalize;
+}
+
+
+/* 12. CHEVRON */
+
+.eg-topbar-chevron {
+  margin-left: 2px;
 
   color: var(--text-muted);
 
   font-size: 10px;
+
+  transition: transform 0.2s ease;
 }
 
 
-/* ============================================================
-   12. CHEVRON
-   ============================================================ */
-
-.eg-topbar-chevron {
-  margin-left: 3px;
-
-  color: var(--text-muted);
-
-  font-size: 9px;
-
-  transition: var(--transition);
-}
-
-
-/* ============================================================
-   13. DROPDOWN
-   ============================================================ */
+/* 13. DROPDOWN */
 
 .eg-topbar-dropdown {
   min-width: 260px;
 
   margin-top: 8px !important;
-  padding: 8px !important;
+  padding: 6px !important;
 
-  border: 1px solid var(--border-light) !important;
+  border: 1px solid var(--border) !important;
   border-radius: var(--radius-lg) !important;
 
   background: var(--bg-card) !important;
 
-  box-shadow: var(--shadow-xl) !important;
+  box-shadow: var(--shadow-lg) !important;
 }
 
 
-/* ============================================================
-   14. DROPDOWN HEADER
-   ============================================================ */
+/* 14. DROPDOWN HEADER */
 
 .eg-topbar-dropdown-header {
   display: flex;
@@ -398,7 +372,7 @@
 
   border-radius: var(--radius-md);
 
-  background: var(--bg);
+  background: var(--bg-alt);
 }
 
 .eg-topbar-dropdown-avatar {
@@ -406,19 +380,28 @@
   align-items: center;
   justify-content: center;
 
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
 
   flex-shrink: 0;
 
+  overflow: hidden;
+
   border-radius: 50%;
 
-  background: var(--primary-gradient);
+  background: var(--primary-light);
 
-  color: var(--text-inverse);
+  color: var(--primary-ink);
 
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.eg-topbar-dropdown-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .eg-topbar-dropdown-user {
@@ -433,42 +416,38 @@
 
   color: var(--text);
 
-  font-size: 12px;
+  font-size: 13px;
 
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .eg-topbar-dropdown-user span {
-  margin-top: 3px;
+  margin-top: 2px;
 
   overflow: hidden;
 
   color: var(--text-muted);
 
-  font-size: 10px;
+  font-size: 11px;
 
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 
-/* ============================================================
-   15. DIVIDER
-   ============================================================ */
+/* 15. DIVIDER */
 
 .eg-topbar-dropdown-divider {
   height: 1px;
 
-  margin: 7px 4px;
+  margin: 6px 4px;
 
-  background: var(--border-light);
+  background: var(--border);
 }
 
 
-/* ============================================================
-   16. DROPDOWN ITEMS
-   ============================================================ */
+/* 16. DROPDOWN ITEMS */
 
 .eg-topbar-dropdown-item {
   display: flex !important;
@@ -476,17 +455,22 @@
 
   gap: 10px;
 
-  min-height: 40px;
+  min-height: 38px;
 
-  padding: 8px 10px !important;
+  padding: 7px 10px !important;
 
   border-radius: var(--radius-md) !important;
 
   color: var(--text-secondary) !important;
 
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
 
-  transition: var(--transition);
+  text-decoration: none;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .eg-topbar-dropdown-item i {
@@ -495,24 +479,22 @@
   color: var(--text-muted);
 
   text-align: center;
-
-  transition: var(--transition);
 }
 
 .eg-topbar-dropdown-item:hover {
-  background: var(--primary-subtle) !important;
+  background: var(--bg-hover) !important;
 
-  color: var(--primary) !important;
+  color: var(--text) !important;
+
+  text-decoration: none;
 }
 
 .eg-topbar-dropdown-item:hover i {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 
-/* ============================================================
-   17. LOGOUT
-   ============================================================ */
+/* 17. LOGOUT */
 
 .eg-topbar-dropdown-logout {
   color: var(--danger) !important;
@@ -528,10 +510,12 @@
   color: var(--danger) !important;
 }
 
+.eg-topbar-dropdown-logout:hover i {
+  color: var(--danger);
+}
 
-/* ============================================================
-   18. RESPONSIVE
-   ============================================================ */
+
+/* 18. RESPONSIVE */
 
 @media (max-width: 991.98px) {
 
@@ -542,24 +526,22 @@
   .eg-topbar-brand {
     display: none;
   }
-
 }
 
 
 @media (max-width: 575.98px) {
 
-  .eg-topbar {
-    min-height: 62px;
+  .eg-topbar,
+  .eg-topbar-container {
+    min-height: var(--navbar-height-compact);
   }
 
   .eg-topbar-container {
-    min-height: 62px;
-
     padding: 0 var(--spacing-3);
   }
 
   .eg-topbar-right {
-    gap: 4px;
+    gap: 2px;
   }
 
   .eg-topbar-toggle,
@@ -568,21 +550,15 @@
     height: 38px;
   }
 
-  /*
-   * On conserve uniquement l'avatar
-   * sur les très petits écrans.
-   */
+  /* Sur très petit écran, on ne garde que l'avatar */
 
-  .eg-topbar-user-info {
-    display: none;
-  }
-
+  .eg-topbar-user-info,
   .eg-topbar-chevron {
     display: none;
   }
 
   .eg-topbar-profile {
-    padding-right: 5px !important;
+    padding-right: 4px !important;
   }
 
   .eg-topbar-dropdown {
@@ -590,5 +566,4 @@
 
     max-width: calc(100vw - 24px);
   }
-
 }

@@ -1,0 +1,46 @@
+/* ============================================================
+   THEME TOGGLE — bouton flottant discret
+   ============================================================ */
+
+.mk-theme-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1030;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--bg-card);
+  color: var(--text-secondary);
+
+  box-shadow: var(--shadow-lg);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.mk-theme-toggle:hover {
+  background: var(--primary-light);
+  color: var(--primary-ink);
+
+  transform: translateY(-2px);
+}
+
+.mk-theme-toggle:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

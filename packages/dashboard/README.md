@@ -22,5 +22,6 @@ Côté noyau, la page du module déclare `component: 'Dashboard/Page'` et chaque
    - `StatCard` (un chiffre) : `data = { value, unit?, details?: [{ label, value?, tone? }] }` ;
    - `ListCard` (une courte liste) : `data = { items: [{ title, subtitle?, meta?, badge?: { label, tone? } }], empty? }`.
    `tone` : `success | warning | danger | info | neutral`.
+   - `QuickActions` (raccourcis, widget statique sans source de données) : `props.actions = [{ label, icon?, tone?, permission?, module?, page?, route? }]`. L'URL d'une action `module` + `page` (défaut `index`) est lue dans la `route` de cette page du manifeste ; `route` désigne une route système du kit (`profile`, `notifications`...). Une action dont la page n'existe pas (module pas encore livré) ou que l'utilisateur n'a pas la `permission` d'utiliser est masquée.
 
 Aucun terme métier dans ce package : les widgets propres à un métier (revenus, commissions…) vivent dans l'application.

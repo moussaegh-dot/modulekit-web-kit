@@ -33,15 +33,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: 420, paddingTop: "10vh" }}>
-      <h1 className="h4 mb-3">ModuleKit Playground</h1>
-      <form onSubmit={submit} className="d-grid gap-3">
-        <input className="form-control" name="email" type="email" placeholder="E-mail" value={form.email} onChange={change} required autoFocus />
-        <input className="form-control" name="password" type="password" placeholder="Mot de passe" value={form.password} onChange={change} required />
-        {error && <div className="alert alert-danger mb-0">{error}</div>}
-        <button className="btn btn-primary" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
-        <a href="/__kit">Inspecteur de contrat</a>
-      </form>
+    <div className="mk-auth">
+      <div className="mk-auth-card">
+        <div className="mk-auth-brand">
+          <span className="mk-auth-logo" aria-hidden="true">M</span>
+          <span className="mk-auth-brand-text">ModuleKit</span>
+        </div>
+
+        <h1 className="mk-auth-title">Connexion</h1>
+        <p className="mk-auth-sub">Playground du kit : connectez-vous à votre API.</p>
+
+        <form onSubmit={submit} className="mk-auth-form">
+          <div className="mk-auth-field">
+            <label htmlFor="login-email">E-mail</label>
+            <input id="login-email" className="mk-auth-input" name="email" type="email" placeholder="E-mail" value={form.email} onChange={change} required autoFocus />
+          </div>
+          <div className="mk-auth-field">
+            <label htmlFor="login-password">Mot de passe</label>
+            <input id="login-password" className="mk-auth-input" name="password" type="password" placeholder="Mot de passe" value={form.password} onChange={change} required />
+          </div>
+          {error && <div className="mk-auth-error" role="alert">{error}</div>}
+          <button className="btn btn-primary mk-auth-submit" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
+          <a className="mk-auth-link" href="/__kit">Inspecteur de contrat</a>
+        </form>
+      </div>
     </div>
   );
 }

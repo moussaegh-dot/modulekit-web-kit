@@ -5,6 +5,13 @@
 .crud-page {
   width: 100%;
   min-width: 0;
+
+  animation: crud-page-in 0.25s ease;
+}
+
+@keyframes crud-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================================
@@ -21,7 +28,7 @@
   color: var(--text-muted);
 
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* =========================================================
@@ -36,14 +43,14 @@
 
   padding: var(--spacing-4);
 
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .crud-page-alert--danger {
-  border: 1px solid rgba(217, 74, 74, 0.18);
+  border: 1px solid rgba(var(--danger-rgb), 0.25);
 
   background: var(--danger-light);
   color: var(--danger);

@@ -52,7 +52,7 @@
 }
 
 .view-field-label-icon {
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     font-size: 0.75rem;
 }
 
@@ -166,7 +166,7 @@
 }
 
 .view-badge-primary {
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     background: var(--primary-light);
 }
 
@@ -176,7 +176,7 @@
 }
 
 .view-badge-warning {
-    color: var(--accent-dark);
+    color: var(--warning);
     background: var(--warning-light);
 }
 
@@ -216,7 +216,7 @@
 
     flex-shrink: 0;
 
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     background: var(--primary-light);
 
     border-radius: var(--radius-sm);
@@ -258,7 +258,7 @@
 }
 
 .view-email-link {
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     font-size: 0.875rem;
     font-weight: 500;
 
@@ -268,7 +268,7 @@
 }
 
 .view-email-link:hover {
-    color: var(--accent-dark);
+    color: var(--text);
     text-decoration: underline;
 }
 
@@ -294,7 +294,7 @@
 }
 
 .view-copy-button:hover {
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     background: var(--primary-light);
 }
 
@@ -312,7 +312,7 @@
 .view-number-icon {
     align-self: center;
 
-    color: var(--primary);
+    color: var(--primary-ink);
     font-size: 0.85rem;
 }
 

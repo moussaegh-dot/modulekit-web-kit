@@ -62,7 +62,7 @@ export default function Sidebar({
             className="sidebar-brand-icon"
             aria-hidden="true"
           >
-            <MDBIcon icon="graduation-cap" />
+            <MDBIcon icon="car" />
           </span>
 
           {!collapsed && (

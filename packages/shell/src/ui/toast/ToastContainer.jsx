@@ -1,39 +1,20 @@
+import "./toast.css";
+
 const ToastContainer = ({ toasts, removeToast }) => {
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: "20px",
-        right: "20px",
-        zIndex: 9999,
-        display: "flex",
-        flexDirection: "column",
-        gap: "10px",
-        width: "320px"
-      }}
-    >
+    <div className="mk-toast-stack">
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`
-            alert
-            alert-${toast.type || "info"}
-            shadow
-            d-flex
-            justify-content-between
-            align-items-start
-          `}
+          className={`alert alert-${toast.type || "info"} mk-toast`}
           role="alert"
-          style={{
-            animation: "fadeIn 0.3s ease"
-          }}
         >
           <div>
-            <div className="fw-bold">
+            <div className="mk-toast-title">
               {toast.title}
             </div>
 
-            <div>
+            <div className="mk-toast-message">
               {toast.message}
             </div>
           </div>
@@ -41,19 +22,10 @@ const ToastContainer = ({ toasts, removeToast }) => {
           <button
             onClick={() => removeToast(toast.id)}
             className="btn-close"
+            aria-label="Fermer"
           />
         </div>
       ))}
-
-      {/* simple animation */}
-      <style>
-        {`
-          @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-        `}
-      </style>
     </div>
   );
 };

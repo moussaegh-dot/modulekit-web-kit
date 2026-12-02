@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { widgetColumnClass } from "../src/layout.js";
 import { formatValue, toneClass, listItems } from "../src/format.js";
+import { appPath, buttonClass, resolveQuickAction, resolveQuickActions } from "../src/actions.js";
 
 test("widgetColumnClass : pleine largeur par défaut, pour 12, et pour un colSpan inférieur à 2", () => {
   assert.equal(widgetColumnClass(undefined), "col-12");
@@ -54,3 +55,49 @@ test("listItems : ignore les éléments sans titre et les données absentes", ()
     [{ title: "A" }, { title: "B", badge: { label: "ok" } }]
   );
 });
+
+const modules = {
+  voitures: { ui: { pages: { index: { route: "/voitures" }, create: { route: "/voitures/create" }, edit: { route: "/voitures/{voiture}/edit" } } } },
+};
+const routes = { profile: "/app/profil" };
+
+test("appPath : ajoute /app sans le doubler", () => {
+  assert.equal(appPath("/voitures"), "/app/voitures");
+  assert.equal(appPath("voitures"), "/app/voitures");
+  assert.equal(appPath("/app/voitures"), "/app/voitures");
+});
+
+test("resolveQuickAction : page du manifeste, page par défaut index", () => {
+  assert.deepEqual(
+    resolveQuickAction({ label: "Ajouter", icon: "plus", module: "voitures", page: "create" }, { modules }),
+    { label: "Ajouter", icon: "plus", tone: "primary", to: "/app/voitures/create" }
+  );
+  assert.equal(resolveQuickAction({ label: "Liste", module: "voitures" }, { modules }).to, "/app/voitures");
+});
+
+test("resolveQuickAction : masquée si module absent, page absente ou route à paramètres", () => {
+  assert.equal(resolveQuickAction({ label: "X", module: "reservations" }, { modules }), null);
+  assert.equal(resolveQuickAction({ label: "X", module: "voitures", page: "view" }, { modules }), null);
+  assert.equal(resolveQuickAction({ label: "X", module: "voitures", page: "edit" }, { modules }), null);
+  assert.equal(resolveQuickAction({ module: "voitures" }, { modules }), null);
+});
+
+test("resolveQuickAction : permission et route système", () => {
+  const action = { label: "Ajouter", module: "voitures", page: "create", permission: "voitures.create" };
+  assert.equal(resolveQuickAction(action, { modules, can: () => false }), null);
+  assert.equal(resolveQuickAction(action, { modules, can: (p) => p === "voitures.create" }).to, "/app/voitures/create");
+  assert.equal(resolveQuickAction({ label: "Profil", route: "profile" }, { routes }).to, "/app/profil");
+  assert.equal(resolveQuickAction({ label: "Inconnue", route: "nope" }, { routes }), null);
+});
+
+test("resolveQuickActions et buttonClass", () => {
+  const list = resolveQuickActions(
+    [{ label: "A", module: "voitures" }, { label: "B", module: "absent" }, null],
+    { modules }
+  );
+  assert.deepEqual(list.map((a) => a.label), ["A"]);
+  assert.deepEqual(resolveQuickActions(undefined, { modules }), []);
+  assert.equal(buttonClass("danger"), "btn btn-sm btn-outline-danger");
+  assert.equal(buttonClass("bizarre"), "btn btn-sm btn-outline-primary");
+}
+);

@@ -44,7 +44,7 @@
 ========================================================= */
 
 .modal-btn {
-    min-height: 40px;
+    min-height: 42px;
 
     display: inline-flex;
     align-items: center;
@@ -65,11 +65,25 @@
 
     cursor: pointer;
 
-    transition: var(--transition);
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.05s ease;
 }
 
-.modal-btn:focus {
+.modal-btn:active {
+    transform: translateY(1px);
+}
+
+.modal-btn:focus-visible {
     outline: none;
+    box-shadow: var(--ring);
+}
+
+.modal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .modal-btn-primary {
@@ -78,22 +92,21 @@
     border-color: var(--primary);
 }
 
-.modal-btn-primary:hover {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-    transform: translateY(-1px);
+.modal-btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
 .modal-btn-secondary {
     color: var(--text-secondary);
-    background: var(--bg-alt);
-    border-color: var(--border);
+    background: var(--bg-card);
+    border-color: var(--border-strong);
 }
 
-.modal-btn-secondary:hover {
+.modal-btn-secondary:hover:not(:disabled) {
     color: var(--text);
-    background: var(--border-light);
-    border-color: var(--border);
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
 }
 
 .modal-btn-danger {
@@ -102,10 +115,9 @@
     border-color: var(--danger);
 }
 
-.modal-btn-danger:hover {
-    background: #BD3D3D;
-    border-color: #BD3D3D;
-    transform: translateY(-1px);
+.modal-btn-danger:hover:not(:disabled) {
+    background: var(--danger-dark);
+    border-color: var(--danger-dark);
 }
 
 
@@ -127,7 +139,7 @@
 
 .modal-empty-state-warning {
     background: var(--warning-light);
-    border-color: rgba(216, 138, 22, 0.18);
+    border-color: rgba(var(--warning-rgb), 0.25);
 }
 
 .modal-empty-icon {
@@ -140,10 +152,10 @@
 
     flex-shrink: 0;
 
-    color: var(--accent-dark);
+    color: var(--primary-ink);
     background: var(--accent-light);
 
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
 
     font-size: 1rem;
 }
@@ -186,7 +198,7 @@
 
     flex-shrink: 0;
 
-    color: var(--accent-dark);
+    color: var(--warning);
     background: var(--warning-light);
 
     border-radius: var(--radius-full);
@@ -271,7 +283,7 @@
     inset: 0;
     z-index: 1040;
 
-    background: rgba(22, 43, 54, 0.58);
+    background: rgba(var(--shadow-color), 0.5);
 
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
@@ -341,7 +353,7 @@
 
     background: var(--bg-card);
 
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
 
     box-shadow: var(--shadow-xl);
@@ -367,7 +379,7 @@
 
     background: var(--bg-card);
 
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border);
 }
 
 .modal-header-content {
@@ -405,32 +417,32 @@
     padding: 0;
 
     color: var(--text-muted);
-    background: var(--bg-alt);
+    background: transparent;
 
     border: 1px solid transparent;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-md);
 
-    font-size: 0.8rem;
+    font-size: 0.85rem;
 
     cursor: pointer;
 
-    transition: var(--transition);
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .modal-close-custom:hover {
     color: var(--text);
-    background: var(--border-light);
-
-    transform: rotate(90deg);
+    background: var(--bg-hover);
 }
 
 .modal-close-custom:focus {
     outline: none;
 
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     border-color: var(--primary-light);
 
-    box-shadow: 0 0 0 3px rgba(216, 138, 22, 0.12);
+    box-shadow: var(--ring);
 }
 
 
@@ -462,9 +474,9 @@
 
     padding: var(--spacing-4) var(--spacing-6);
 
-    background: var(--bg-card);
+    background: var(--bg-muted);
 
-    border-top: 1px solid var(--border-light);
+    border-top: 1px solid var(--border);
 }
 
 
@@ -507,6 +519,22 @@
     to {
         opacity: 1;
     }
+}
+
+@keyframes modalDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-content-custom {
+    animation: modalDialogIn 0.22s ease;
 }
 
 @keyframes modalFadeIn {

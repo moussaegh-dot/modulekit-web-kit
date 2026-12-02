@@ -40,7 +40,7 @@
 .form-field-textarea {
     width: 100%;
 
-    min-height: 44px;
+    min-height: 42px;
 
     color: var(--text);
     background: var(--bg-card);
@@ -51,7 +51,25 @@
     font-family: var(--font-ui);
     font-size: 0.875rem;
 
-    transition: var(--transition);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.form-field-input:hover:not(:focus):not(:disabled),
+.form-field-select:hover:not(:focus):not(:disabled),
+.form-field-textarea:hover:not(:focus):not(:disabled) {
+    border-color: var(--border-strong);
+}
+
+.form-field-input:disabled,
+.form-field-select:disabled,
+.form-field-textarea:disabled {
+    color: var(--text-muted);
+    background: var(--bg-alt);
+
+    cursor: not-allowed;
 }
 
 .form-field-input {
@@ -89,8 +107,7 @@
 
     outline: none;
 
-    box-shadow:
-        0 0 0 3px rgba(216, 138, 22, 0.12);
+    box-shadow: var(--ring);
 }
 
 
@@ -119,8 +136,7 @@
 .form-field-textarea.is-invalid:focus {
     border-color: var(--danger);
 
-    box-shadow:
-        0 0 0 3px rgba(217, 74, 74, 0.10);
+    box-shadow: var(--ring-danger);
 }
 
 
@@ -205,17 +221,16 @@
 }
 
 .form-field-password-toggle:hover {
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     background: var(--primary-light);
 }
 
 .form-field-password-toggle:focus {
     outline: none;
 
-    color: var(--primary-dark);
+    color: var(--primary-ink);
 
-    box-shadow:
-        0 0 0 2px rgba(216, 138, 22, 0.12);
+    box-shadow: var(--ring);
 }
 
 
@@ -234,7 +249,7 @@
 
     padding: 7px 12px;
 
-    color: var(--primary-dark);
+    color: var(--primary-ink);
     background: var(--primary-light);
 
     border: 0;
@@ -268,7 +283,7 @@
 }
 
 .form-field-file-info i {
-    color: var(--primary);
+    color: var(--primary-ink);
 }
 
 
@@ -277,7 +292,7 @@
 ========================================================= */
 
 .form-field-switch {
-    min-height: 44px;
+    min-height: 42px;
 
     display: flex;
     align-items: center;
@@ -306,6 +321,16 @@
     border-color: var(--primary);
 }
 
+.form-field-wrapper .form-check-input,
+.form-field-wrapper .form-switch .form-check-input {
+    accent-color: var(--primary);
+}
+
+.form-field-wrapper .form-check-input:checked {
+    border-color: var(--primary);
+    background-color: var(--primary);
+}
+
 .form-field-wrapper .form-outline .form-notch {
     display: none;
 }
@@ -327,6 +352,6 @@
 
     .form-field-input,
     .form-field-select {
-        min-height: 42px;
+        min-height: 44px;
     }
 }

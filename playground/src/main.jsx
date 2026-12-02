@@ -9,6 +9,7 @@ import "@moussaegh-dot/modulekit-shell/styles/variables.css";
 import "@moussaegh-dot/modulekit-crud/styles/modal.css";
 import "@moussaegh-dot/modulekit-crud/styles/form-fields.css";
 import "@moussaegh-dot/modulekit-crud/styles/view-fields.css";
+import "./styles/playground.css";
 
 import App from "./App";
 import { bootstrapKit } from "./bootstrap";

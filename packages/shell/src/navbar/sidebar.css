@@ -1,8 +1,7 @@
-/* src/components/navbar/sidebar.css */
-
-/* ============================================================
-   SIDEBAR — conteneur principal
-============================================================ */
+/* src/components/navbar/sidebar.css
+   ============================================================
+   SIDEBAR — claire (maquette), pilotée par les variables --sidebar-*
+   ============================================================ */
 
 .sidebar {
   position: fixed;
@@ -19,21 +18,22 @@
   background: var(--sidebar-bg);
   color: var(--sidebar-text);
 
-  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  border-right: 1px solid var(--sidebar-border);
 
-  transition: var(--transition-slow);
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
 
   overflow: hidden;
 }
 
-/* Desktop — décalage du contenu géré côté layout (main) */
 @media (min-width: 992px) {
   .sidebar {
     transform: translateX(0);
   }
 }
 
-/* Mobile — cachée par défaut */
+/* Mobile — cachée par défaut, tiroir au-dessus du contenu */
 @media (max-width: 991.98px) {
   .sidebar {
     transform: translateX(-100%);
@@ -45,14 +45,13 @@
   }
 }
 
-/* État collapsed — desktop */
 .sidebar.sidebar-collapsed {
   width: var(--sidebar-collapsed-width);
 }
 
 
 /* ============================================================
-   ÉTAT DE CHARGEMENT
+   CHARGEMENT
 ============================================================ */
 
 .sidebar-loading-state {
@@ -66,9 +65,8 @@
   align-items: center;
   gap: var(--spacing-4);
 
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
   font-size: 0.875rem;
-  letter-spacing: 0.02em;
 
   animation: sidebar-fade-in 0.3s ease;
 }
@@ -84,7 +82,7 @@
 
 
 /* ============================================================
-   BRAND
+   BRAND — même hauteur que la topbar pour une ligne continue
 ============================================================ */
 
 .sidebar-brand {
@@ -94,7 +92,7 @@
   height: var(--navbar-height);
   padding: 0 var(--spacing-5);
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--sidebar-divider);
 
   flex-shrink: 0;
 }
@@ -102,7 +100,7 @@
 .sidebar-brand-main {
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: 10px;
 
   width: 100%;
   min-width: 0;
@@ -113,17 +111,15 @@
   align-items: center;
   justify-content: center;
 
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
 
   border-radius: var(--radius-md);
 
-  background: var(--primary-gradient);
+  background: var(--primary);
   color: var(--text-inverse);
 
-  font-size: 1.05rem;
-
-  box-shadow: var(--shadow-primary);
+  font-size: 0.95rem;
 
   flex-shrink: 0;
 }
@@ -134,16 +130,16 @@
   justify-content: center;
 
   min-width: 0;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .sidebar-brand-text {
   font-family: var(--font-heading);
   font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 
-  color: var(--text-inverse);
+  color: var(--text);
 
   white-space: nowrap;
   overflow: hidden;
@@ -152,14 +148,13 @@
 
 .sidebar-brand-sub {
   font-size: 0.72rem;
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
 
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Collapsed — brand centré */
 .sidebar.sidebar-collapsed .sidebar-brand {
   justify-content: center;
   padding: 0;
@@ -177,13 +172,13 @@
 .sidebar-menu {
   flex: 1 1 auto;
 
-  padding: var(--spacing-4) var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-4);
 
   overflow-y: auto;
   overflow-x: hidden;
 
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: var(--sidebar-scrollbar) transparent;
 }
 
 .sidebar-menu::-webkit-scrollbar {
@@ -191,27 +186,22 @@
 }
 
 .sidebar-menu::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--sidebar-scrollbar);
   border-radius: var(--radius-full);
-}
-
-.sidebar-menu::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
 }
 
 .sidebar-list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: 2px;
 
   background: transparent !important;
   padding: 0;
   margin: 0;
 }
 
-/* Collapsed — padding réduit */
 .sidebar.sidebar-collapsed .sidebar-menu {
-  padding: var(--spacing-4) var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-2);
 }
 
 
@@ -228,10 +218,8 @@
   padding: var(--spacing-6) var(--spacing-4);
 
   font-size: 0.82rem;
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
   text-align: center;
-
-  opacity: 0.75;
 }
 
 .sidebar-empty .fa-circle-info {
@@ -250,14 +238,12 @@
   align-items: center;
   justify-content: center;
 
-  padding: var(--spacing-4) var(--spacing-5);
+  padding: var(--spacing-3) var(--spacing-5);
 
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--sidebar-divider);
 
   font-size: 0.75rem;
-  color: var(--sidebar-text);
-
-  opacity: 0.85;
+  color: var(--sidebar-text-muted);
 }
 
 .sidebar-version {
@@ -270,7 +256,6 @@
 
 .sidebar-version span {
   font-weight: 500;
-  letter-spacing: 0.02em;
 }
 
 .sidebar-version small {
@@ -278,13 +263,13 @@
   padding: 2px 8px;
 
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-alt);
 
-  color: var(--sidebar-text);
+  color: var(--sidebar-text-muted);
 }
 
 .sidebar.sidebar-collapsed .sidebar-footer {
-  padding: var(--spacing-4) 0;
+  padding: var(--spacing-3) 0;
 }
 
 

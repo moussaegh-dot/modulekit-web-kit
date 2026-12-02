@@ -25,6 +25,62 @@ import "./topbar.css";
 // Par défaut : pas de notifications (l'application injecte son propre hook).
 const useNoNotifications = () => ({ unreadCount: 0 });
 
+/**
+ * Entrée du menu utilisateur qui navigue avec React Router.
+ *
+ * MDBDropdownItem ne connaît ni `as` ni `to` : ces props atterrissaient sur le <li> et le lien rendu était
+ * <a href="#">, donc un clic sur « Mon profil » ne changeait pas de page. Ici le lien a un vrai href
+ * (clic droit, « ouvrir dans un nouvel onglet ») et la navigation se fait sans recharger l'application.
+ */
+function DropdownNavItem({ to, icon, badge = 0, children }) {
+    const navigate = useNavigate();
+
+    const handleClick = (event) => {
+        // Clic modifié (nouvel onglet, nouvelle fenêtre) : on laisse le navigateur faire.
+        if (
+            event.defaultPrevented
+            || event.button !== 0
+            || event.metaKey
+            || event.ctrlKey
+            || event.shiftKey
+            || event.altKey
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        navigate(to);
+
+        // MDB ne referme pas le menu quand le clic est annulé : on simule un clic à l'extérieur,
+        // ce que son gestionnaire « mousedown » interprète comme une fermeture.
+        document.body.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    };
+
+    return (
+        <MDBDropdownItem
+            link
+            href={to}
+            className="eg-topbar-dropdown-item"
+            onClick={handleClick}
+        >
+            <MDBIcon icon={icon} />
+
+            <span>
+                {children}
+            </span>
+
+            {badge > 0 && (
+                <MDBBadge
+                    pill
+                    className="ms-auto"
+                >
+                    {badge}
+                </MDBBadge>
+            )}
+        </MDBDropdownItem>
+    );
+}
+
 export default function Topbar({
     isDesktop,
     onToggleSidebar,
@@ -185,7 +241,7 @@ const userPhoto = storageUrl(user?.photo_profil);
 
                         <span className="eg-topbar-brand-icon">
 
-                            <MDBIcon icon="graduation-cap" />
+                            <MDBIcon icon="car" />
 
                         </span>
 
@@ -348,67 +404,23 @@ const userPhoto = storageUrl(user?.photo_profil);
 
                             {/* Profil */}
 
-                            <MDBDropdownItem
-                                link
-                                as={Link}
-                                to={routes.profile}
-                                className="eg-topbar-dropdown-item"
-                            >
-
-                                <MDBIcon icon="user" />
-
-                                <span>
-                                    Mon profil
-                                </span>
-
-                            </MDBDropdownItem>
+                            <DropdownNavItem to={routes.profile} icon="user">
+                                Mon profil
+                            </DropdownNavItem>
 
 
                             {/* Tableau de bord */}
 
-                            <MDBDropdownItem
-                                link
-                                as={Link}
-                                to={routes.dashboard}
-                                className="eg-topbar-dropdown-item"
-                            >
-
-                                <MDBIcon icon="chart-pie" />
-
-                                <span>
-                                    Tableau de bord
-                                </span>
-
-                            </MDBDropdownItem>
+                            <DropdownNavItem to={routes.dashboard} icon="chart-pie">
+                                Tableau de bord
+                            </DropdownNavItem>
 
 
                             {/* Notifications */}
 
-                            <MDBDropdownItem
-                                link
-                                as={Link}
-                                to={routes.notifications}
-                                className="eg-topbar-dropdown-item"
-                            >
-
-                                <MDBIcon icon="bell" />
-
-                                <span>
-                                    Notifications
-                                </span>
-
-                                {unreadCount > 0 && (
-
-                                    <MDBBadge
-                                        pill
-                                        className="ms-auto"
-                                    >
-                                        {unreadCount}
-                                    </MDBBadge>
-
-                                )}
-
-                            </MDBDropdownItem>
+                            <DropdownNavItem to={routes.notifications} icon="bell" badge={unreadCount}>
+                                Notifications
+                            </DropdownNavItem>
 
 
                             <div className="eg-topbar-dropdown-divider" />

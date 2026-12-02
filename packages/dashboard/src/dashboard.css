@@ -1,28 +1,184 @@
-.mk-dashboard .mk-widget {
-  border-radius: 0.75rem;
+/* =========================================================
+   DASHBOARD — cartes KPI, listes et raccourcis
+   Style « KPI » de la maquette, entièrement piloté par les
+   tokens du kit (thème clair et sombre).
+========================================================= */
+
+.mk-dashboard {
+  animation: mk-dashboard-in 0.25s ease;
 }
+
+@keyframes mk-dashboard-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- En-tête de page ---- */
+
+.mk-dashboard > header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mk-dashboard > header p {
+  font-size: 14px;
+}
+
+/* ---- Carte de widget ---- */
+
+.mk-dashboard .mk-widget {
+  border-radius: var(--radius-lg);
+
+  background-color: var(--bg-card);
+  color: var(--text);
+
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* MDB impose shadow-0 avec !important : on le surclasse volontairement */
+.mk-dashboard .mk-widget.shadow-0 {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.mk-dashboard .mk-widget.shadow-0:hover {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.mk-dashboard .mk-widget .card-body {
+  padding: 18px;
+}
+
+/* Libellé de widget (titre des cartes liste / raccourcis) */
+
+.mk-dashboard .mk-widget .fw-semibold {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ---- Pastille d'icône : tuile douce (et non plus un cercle bleu) ---- */
 
 .mk-stat-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.1);
-  color: rgb(var(--bs-primary-rgb, 13, 110, 253));
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: var(--radius-lg);
+
+  background: var(--primary-light);
+  color: var(--primary-ink);
+
   font-size: 1.1rem;
 }
 
+/* ---- Chiffre clé ---- */
+
+.mk-dashboard .mk-widget .text-muted.small {
+  font-size: 12.5px !important;
+  font-weight: 600;
+}
+
 .mk-stat-value {
+  margin-top: 2px;
+
+  color: var(--text);
+
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  font-variant-numeric: tabular-nums;
 }
 
 .mk-stat-unit {
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--bs-secondary-color, #6c757d);
+  letter-spacing: 0;
+
+  color: var(--text-muted);
+}
+
+/* ---- Liste ---- */
+
+.mk-dashboard .mk-widget .list-group-item {
+  padding-top: 10px;
+  padding-bottom: 10px;
+
+  border-color: var(--border);
+
+  background: transparent;
+  color: var(--text);
+}
+
+.mk-dashboard .mk-widget .list-group-item .fw-medium {
+  font-weight: 600 !important;
+}
+
+.mk-dashboard .mk-widget .list-group-item:last-child {
+  border-bottom: 0;
+}
+
+/* ---- Raccourcis : variantes douces pour toutes les tonalités ---- */
+
+.mk-dashboard .mk-widget .btn.btn-outline-success {
+  border-color: rgba(var(--success-rgb), 0.4);
+  background: transparent;
+  color: var(--success);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-success:hover {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-warning {
+  border-color: rgba(var(--warning-rgb), 0.45);
+  background: transparent;
+  color: var(--warning);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-warning:hover {
+  border-color: var(--warning);
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-info {
+  border-color: rgba(var(--info-rgb), 0.4);
+  background: transparent;
+  color: var(--info);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-info:hover {
+  border-color: var(--info);
+  background: var(--info-light);
+  color: var(--info);
+}
+
+.mk-dashboard .mk-widget .btn.btn-outline-secondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+/* ---- États erreur / vide ---- */
+
+.mk-dashboard .mk-widget.border-danger {
+  border-color: rgba(var(--danger-rgb), 0.45) !important;
+}
+
+.mk-dashboard .alert {
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 575.98px) {
+  .mk-stat-value {
+    font-size: 1.5rem;
+  }
 }

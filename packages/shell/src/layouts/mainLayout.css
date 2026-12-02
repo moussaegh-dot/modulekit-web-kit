@@ -3,36 +3,28 @@
    ============================================================ */
 
 
-/* ============================================================
-   1. LAYOUT GLOBAL
-   ============================================================ */
+/* 1. LAYOUT GLOBAL */
 
 .eg-main-layout {
   min-height: 100vh;
 
   background: var(--bg);
-
   color: var(--text);
 }
 
 
-/* ============================================================
-   2. ZONE PRINCIPALE
-   ============================================================ */
+/* 2. ZONE PRINCIPALE */
 
 .eg-main-content-wrapper {
   min-height: 100vh;
 
   margin-left: var(--sidebar-width);
 
-  transition:
-    margin-left 0.25s ease;
+  transition: margin-left 0.25s ease;
 }
 
 
-/* ============================================================
-   3. SIDEBAR COLLAPSÉE
-   ============================================================ */
+/* 3. SIDEBAR COLLAPSÉE */
 
 .eg-main-layout.eg-sidebar-collapsed
 .eg-main-content-wrapper {
@@ -40,60 +32,50 @@
 }
 
 
-/* ============================================================
-   4. CONTENU DES PAGES
-   ============================================================ */
+/* 4. CONTENU DES PAGES
+   Marges de la maquette : 24px / 28px. */
 
 .eg-page-main {
   position: relative;
 
-  min-height: calc(100vh - 68px);
+  min-height: calc(100vh - var(--navbar-height));
 
   background: var(--bg);
 }
 
 .eg-page-container {
   width: 100%;
-
+  max-width: 1480px;
 
   margin: 0 auto;
 
-  padding: var(--spacing-2);
+  padding: var(--spacing-6) 28px 60px;
 }
 
 
-/* ============================================================
-   5. OVERLAY MOBILE
-   ============================================================ */
+/* 5. OVERLAY MOBILE */
 
 .eg-overlay {
   position: fixed;
-
   inset: 0;
 
   z-index: 1035;
 
-  background: rgba(22, 43, 54, 0.45);
+  background: rgba(var(--shadow-color), 0.45);
 
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 
   animation: eg-overlay-in 0.2s ease;
 }
 
 @keyframes eg-overlay-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 
-/* ============================================================
-   6. LOADING
-   ============================================================ */
+/* 6. LOADING */
 
 .eg-loading-container {
   display: flex;
@@ -107,24 +89,20 @@
   padding: var(--spacing-6);
 
   background: var(--bg);
-
   color: var(--text);
 }
 
 .eg-loading-text {
   margin-top: var(--spacing-4);
 
-  color: var(--text-secondary);
+  color: var(--text-muted);
 
   font-family: var(--font-ui);
-
   font-size: 13px;
 }
 
 
-/* ============================================================
-   7. RESPONSIVE — TABLET
-   ============================================================ */
+/* 7. RESPONSIVE — TABLET */
 
 @media (max-width: 991.98px) {
 
@@ -135,24 +113,20 @@
   }
 
   .eg-page-main {
-    min-height: calc(100vh - 62px);
+    min-height: calc(100vh - var(--navbar-height-compact));
   }
 
   .eg-page-container {
-    padding: var(--spacing-5);
+    padding: var(--spacing-5) var(--spacing-5) 48px;
   }
-
 }
 
 
-/* ============================================================
-   8. RESPONSIVE — MOBILE
-   ============================================================ */
+/* 8. RESPONSIVE — MOBILE */
 
 @media (max-width: 575.98px) {
 
   .eg-page-container {
-    padding: var(--spacing-4);
+    padding: var(--spacing-4) var(--spacing-4) 40px;
   }
-
 }

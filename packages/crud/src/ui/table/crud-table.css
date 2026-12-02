@@ -1,6 +1,6 @@
 /* =========================================================
    CRUD TABLE
-   ModuleKit
+   ModuleKit — style tableau de la maquette
 ========================================================= */
 
 .crud-table-wrapper {
@@ -13,7 +13,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 /* =========================================================
@@ -25,7 +25,7 @@
   overflow-x: auto;
 
   scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .crud-table-scroll::-webkit-scrollbar {
@@ -38,7 +38,7 @@
 
 .crud-table-scroll::-webkit-scrollbar-thumb {
   border-radius: var(--radius-full);
-  background: var(--border);
+  background: var(--border-strong);
 }
 
 /* =========================================================
@@ -64,11 +64,11 @@
 ========================================================= */
 
 .crud-table-head {
-  background: var(--bg-alt);
+  background: var(--bg-muted);
 }
 
 .crud-table-th {
-  height: 52px;
+  height: 46px;
 
   padding: 0 var(--spacing-4);
 
@@ -76,10 +76,10 @@
 
   color: var(--text-muted);
 
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-align: left;
   text-transform: uppercase;
 
@@ -97,12 +97,14 @@
 .crud-table-th--sortable {
   cursor: pointer;
 
-  transition: var(--transition-fast);
+  user-select: none;
+
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .crud-table-th--sortable:hover {
-  background: var(--primary-light);
-  color: var(--primary-dark);
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .crud-table-header-content {
@@ -120,16 +122,18 @@
 
   font-size: 10px;
 
-  transition: var(--transition-fast);
+  transition: color 0.15s ease;
 }
 
 .crud-table-th--sortable:hover
 .crud-table-sort-icon {
-  color: var(--primary);
+  color: var(--text-muted);
 }
 
+.crud-table-sort-icon--active,
+.crud-table-th--sortable:hover
 .crud-table-sort-icon--active {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 /* =========================================================
@@ -149,11 +153,15 @@
 .crud-table-row {
   background: var(--bg-card);
 
-  transition: var(--transition-fast);
+  transition: background-color 0.12s ease;
 }
 
 .crud-table-row:hover {
-  background: var(--primary-subtle);
+  background: var(--bg-muted);
+}
+
+.crud-table-row:hover td {
+  background: var(--bg-muted);
 }
 
 .crud-table-row:last-child td {
@@ -165,15 +173,15 @@
 ========================================================= */
 
 .crud-table td {
-  height: 62px;
+  height: 60px;
 
   padding: var(--spacing-3) var(--spacing-4);
 
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border);
 
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
 
   vertical-align: middle;
 }
@@ -212,31 +220,32 @@
   align-items: center;
   justify-content: center;
 
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
 
   padding: 0;
 
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
 
-  background: var(--bg-card);
+  background: transparent;
   color: var(--text-muted);
 
-  font-size: 12px;
+  font-size: 13px;
 
   cursor: pointer;
 
-  transition: var(--transition-fast);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .crud-table-action:hover:not(:disabled) {
-  border-color: var(--primary);
+  border-color: var(--border);
 
-  background: var(--primary-light);
-  color: var(--primary-dark);
-
-  transform: translateY(-1px);
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .crud-table-action:disabled {
@@ -249,7 +258,7 @@
 ========================================================= */
 
 .crud-table-action--primary {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .crud-table-action--success {
@@ -272,28 +281,34 @@
   color: var(--text-muted);
 }
 
-/* Hover spécifique */
+/* Hover spécifique : fond teinté de la couleur de l'action */
+
+.crud-table-action--primary:hover:not(:disabled) {
+  border-color: rgba(var(--primary-rgb), 0.3);
+  background: var(--primary-light);
+  color: var(--primary-ink);
+}
 
 .crud-table-action--success:hover:not(:disabled) {
-  border-color: var(--success);
+  border-color: rgba(var(--success-rgb), 0.3);
   background: var(--success-light);
   color: var(--success);
 }
 
 .crud-table-action--danger:hover:not(:disabled) {
-  border-color: var(--danger);
+  border-color: rgba(var(--danger-rgb), 0.3);
   background: var(--danger-light);
   color: var(--danger);
 }
 
 .crud-table-action--warning:hover:not(:disabled) {
-  border-color: var(--warning);
+  border-color: rgba(var(--warning-rgb), 0.3);
   background: var(--warning-light);
   color: var(--warning);
 }
 
 .crud-table-action--info:hover:not(:disabled) {
-  border-color: var(--info);
+  border-color: rgba(var(--info-rgb), 0.3);
   background: var(--info-light);
   color: var(--info);
 }
@@ -303,7 +318,7 @@
 ========================================================= */
 
 .crud-table-empty {
-  height: 180px;
+  height: 200px;
 
   padding: var(--spacing-8) !important;
 
@@ -324,10 +339,10 @@
   align-items: center;
   justify-content: center;
 
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
 
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 
   background: var(--bg-alt);
   color: var(--text-light);
@@ -343,7 +358,7 @@
   color: var(--text);
 
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .crud-table-empty-content span {
@@ -351,7 +366,7 @@
 
   color: var(--text-muted);
 
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* =========================================================
@@ -366,8 +381,8 @@
 
   padding: var(--spacing-4);
 
-  border: 1px solid rgba(216, 138, 22, 0.18);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--warning-rgb), 0.25);
+  border-radius: var(--radius-lg);
 
   background: var(--warning-light);
   color: var(--text-secondary);
@@ -379,7 +394,9 @@
   width: 36px;
   height: 36px;
 
-  background: rgba(216, 138, 22, 0.12);
+  border-radius: var(--radius-md);
+
+  background: rgba(var(--warning-rgb), 0.16);
   color: var(--warning);
 
   font-size: 14px;
@@ -410,8 +427,8 @@
 
 .crud-table-action:focus-visible,
 .crud-table-th--sortable:focus-visible {
-  outline: 3px solid rgba(216, 138, 22, 0.15);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: -2px;
 }
 
 /* =========================================================
@@ -421,7 +438,7 @@
 @media (max-width: 767.98px) {
 
   .crud-table-wrapper {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
 
   .crud-table {
@@ -429,11 +446,11 @@
   }
 
   .crud-table-th {
-    height: 48px;
+    height: 44px;
 
     padding: 0 var(--spacing-3);
 
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .crud-table td {
@@ -441,16 +458,11 @@
 
     padding: var(--spacing-3);
 
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .crud-table-actions-cell,
   .crud-table-th--actions {
     width: 130px;
-  }
-
-  .crud-table-action {
-    width: 32px;
-    height: 32px;
   }
 }
