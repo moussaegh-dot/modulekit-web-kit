@@ -14,6 +14,8 @@ import {
     MDBIcon,
 } from "mdb-react-ui-kit";
 
+import ThemeToggle from "../ui/ThemeToggle.jsx";
+
 import { storageUrl } from "@moussaegh-dot/modulekit-http/utils/storageUrl.js";
 
 import { useAuth } from "@moussaegh-dot/modulekit-auth/AuthProvider.jsx";
@@ -86,6 +88,7 @@ export default function Topbar({
     onToggleSidebar,
     onToggleCollapse,
     useNotifications = useNoNotifications,
+    showThemeToggle = false,
 }) {
 
     const { brand, routes } = getKitConfig();
@@ -262,6 +265,13 @@ const userPhoto = storageUrl(user?.photo_profil);
                 ===================================================== */}
 
                 <div className="eg-topbar-right">
+
+
+                    {/* =================================================
+                        THEME (clair / sombre) : MainLayout themeToggle="topbar"
+                    ================================================= */}
+
+                    {showThemeToggle && <ThemeToggle variant="topbar" />}
 
 
                     {/* =================================================

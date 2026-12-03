@@ -1,0 +1,30 @@
+/* Fil d'Ariane de la coque (navbar/Breadcrumb.jsx) */
+
+.eg-breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.eg-breadcrumb .eg-breadcrumb-trail {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* Lien de retour : réservé aux petits écrans, où le fil complet ne tient pas. */
+.eg-breadcrumb-back {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+  .eg-breadcrumb-back {
+    display: inline-flex;
+  }
+
+  .eg-breadcrumb .eg-breadcrumb-trail {
+    display: none;
+  }
+}

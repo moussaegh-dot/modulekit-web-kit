@@ -44,6 +44,11 @@ Copier le modèle du playground : `src/bootstrap.js` (configuration + enregistre
 1. `npm run check:contract -- <api> --email … --password … --components <vos clés>` ;
 2. ouvrir `/__kit` : tout écart (composant non enregistré, binding orphelin, route en double) y est listé.
 
+## Options de `MainLayout`
+- `useNotifications` : hook `({ userId }) => ({ unreadCount })` qui alimente le badge de la cloche.
+- `themeToggle` : placement de la bascule clair/sombre. `"floating"` (défaut) : bouton rond fixe en bas à droite ; `"topbar"` : icône dans la barre du haut, à gauche de la cloche ; `"none"` : aucune bascule.
+- `breadcrumb` : `true` affiche un fil d'Ariane (« Mes voitures › Toyota Corolla ») au-dessus des pages qui ont une page parente dans le manifeste ; sur mobile il se réduit à un lien de retour. Défaut : `false`. Une page de détail nomme son élément avec `useBreadcrumbLabel(libellé)` (exporté par `modulekit-shell`) ; pour nommer une page ancêtre qu'elle connaît : `useBreadcrumbLabel(libellé, "/voitures/12")`. Une page affichée aussi hors de la coque peut tester `useHasShellBreadcrumb()` pour ne pas doubler le fil d'Ariane.
+
 ## Publier
 Quand le kit est stable : remplacer `"*"` par `"^0.1.0"` entre packages, ajouter `repository` et `publishConfig.access = "public"` dans chaque `package.json`, créer le scope npm `@moussaegh-dot`, puis `npm publish --workspaces`. Les applications passent alors de liens locaux à `npm install @moussaegh-dot/modulekit-engine@^0.1.0`.
 Les packages sont publiés **en source** (JSX, résolu par Vite) : pas d'étape de build, consommables seulement par un projet Vite/bundler.

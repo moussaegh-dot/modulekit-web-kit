@@ -4,6 +4,8 @@ export { default as Sidebar } from "./navbar/Sidebar.jsx";
 export { default as Topbar } from "./navbar/Topbar.jsx";
 export { NavigationItem } from "./navigation/index.js";
 export { ThemeProvider, useTheme } from "./context/ThemeContext.jsx";
+export { default as Breadcrumb } from "./navbar/Breadcrumb.jsx";
+export { BreadcrumbProvider, useBreadcrumbLabel, useHasShellBreadcrumb } from "./context/BreadcrumbContext.jsx";
 export { ToastProvider, useToast } from "./context/ToastContext.jsx";
 export { default as Spinner } from "./ui/Spinner.jsx";
 export { default as ThemeToggle } from "./ui/ThemeToggle.jsx";
