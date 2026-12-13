@@ -72,8 +72,7 @@ export function useCrudController(page) {
     | ViewModel
     |--------------------------------------------------------------------------
     */
-// console.log("CRUD CONTROLLER DATA", data);
-    return CrudViewModelBuilder.build({
+    const viewModel = CrudViewModelBuilder.build({
 
         page,
 
@@ -90,5 +89,8 @@ export function useCrudController(page) {
         error,
 
     });
+
+    // engine et refresh : utilisés par les fonctionnalités (corbeille, export…).
+    return { ...viewModel, engine, refresh };
 
 }

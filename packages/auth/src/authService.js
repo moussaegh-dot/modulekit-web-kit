@@ -88,11 +88,11 @@ export const refreshUser = async () => fetchUser();
 /**
  * 🚪 LOGOUT ALL — ferme toutes les sessions et révoque tous les jetons du compte.
  */
-export const logoutAll = async () => {
+export const logoutAll = async (data = {}) => {
   await ensureCsrf();
 
   return unwrap(
-    await api.post(authEndpoints.logoutAll)
+    await api.post(authEndpoints.logoutAll, data)
   );
 };
 
@@ -150,3 +150,54 @@ export const resendVerification = async () => {
   );
 };
 
+
+/**
+ * 🔐 DOUBLE AUTHENTIFICATION — deuxième étape de connexion : { code } ou { recovery_code }.
+ */
+export const twoFactorChallenge = async (payload) => {
+  await ensureCsrf();
+
+  return unwrap(
+    await api.post(authEndpoints.twoFactorChallenge, payload)
+  );
+};
+
+/** Prépare l'activation : { password, method: "totp" | "sms" } → { secret, otpauth_url }. */
+export const enableTwoFactor = async (password, method = "totp") => {
+  await ensureCsrf();
+
+  return unwrap(
+    await api.post(authEndpoints.twoFactor, { password, method })
+  );
+};
+
+/** Confirme avec un premier code → { recovery_codes } (à afficher une seule fois). */
+export const confirmTwoFactor = async (code) => {
+  await ensureCsrf();
+
+  return unwrap(
+    await api.post(authEndpoints.twoFactorConfirm, { code })
+  );
+};
+
+export const disableTwoFactor = async (password) => {
+  await ensureCsrf();
+
+  return unwrap(
+    await api.delete(authEndpoints.twoFactor, { data: { password } })
+  );
+};
+
+export const regenerateRecoveryCodes = async (password) => {
+  await ensureCsrf();
+
+  return unwrap(
+    await api.post(authEndpoints.twoFactorRecoveryCodes, { password })
+  );
+};
+
+/** Appareils connectés : [{ id, ip_address, user_agent, last_activity, current }]. */
+export const fetchSessions = async () =>
+  unwrap(
+    await api.get(authEndpoints.sessions)
+  );

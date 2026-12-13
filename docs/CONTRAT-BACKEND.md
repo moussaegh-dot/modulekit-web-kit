@@ -72,3 +72,28 @@ Sécurité : `419` → le client rafraîchit le cookie CSRF et rejoue **une** fo
 
 ## Temps réel (optionnel)
 `POST /api/broadcasting/auth` pour les canaux privés ; Reverb via `VITE_REVERB_*` ou `configureRealtime()`.
+
+## Fonctionnalités de module (modulekit-core ≥ 0.5)
+
+Le manifeste de chaque module porte `features` (options publiques uniquement). `CrudPage` s'en sert pour afficher les boutons ; chaque appel reste contrôlé par permission côté serveur.
+
+| Fonctionnalité (`features.*`) | Endpoints (`/api/<key>`) | Permission |
+|---|---|---|
+| `trash` | `GET ?trashed=1`, `POST /{id}/restore`, `DELETE /{id}/force` | `restore`, `forceDelete` |
+| `export` | `GET /export?format=csv\|xlsx\|pdf` + filtres de la liste | `export` |
+| `import` | `GET /import/template`, `POST /import` (`file`, `dry_run`) | `import` |
+| `workflow` | `POST /{id}/transitions/{transition}` | `{transition}` |
+| `media` | `GET\|POST /{id}/media`, `DELETE /{id}/media/{media}` | `view`, `update` |
+| (toujours) | `GET /{id}/history` | `view` |
+
+Routes système : `/api/notifications` (liste, `unread-count`, `read-all`, `{id}/read`), `/api/settings` (+ `/public`), `/api/activity`, `/api/auth/*` (connexion, `two-factor-challenge`, `two-factor`, `sessions`, `password`, `logout-all`). Détail : `modulekit-core/FONCTIONNALITES.md`.
+
+## Paiements, impersonation, langue (modulekit-core ≥ 0.6)
+
+| Fonctionnalité | Endpoints | Permission |
+|---|---|---|
+| `payments` | `POST /api/<key>/{id}/pay` (`provider`, `phone?`), `GET /api/<key>/{id}/payments` | `pay`, `view` |
+| statut | `GET /api/payments/{uuid}` | auteur ou `view` |
+| impersonation | `POST /api/impersonate/{user}`, `POST /api/impersonate/stop` | `users.impersonate` |
+
+`features.payments` dans le manifeste : `providers`, `labels`, `label`, `currency`. Le client envoie `X-Locale` (fr, en, bm) via `setApiLocale()`. `GET /api/auth/user` ajoute `impersonated_by` et `locale`.

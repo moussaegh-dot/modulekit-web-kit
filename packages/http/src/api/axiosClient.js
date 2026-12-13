@@ -24,6 +24,30 @@ const api = axios.create({
 registerCsrfInterceptor(api);
 registerAuthInterceptor(api);
 
+/* Langue : envoyée au serveur (en-tête X-Locale, lu par modulekit-core). */
+let currentLocale = null;
+
+api.interceptors.request.use((config) => {
+  if (currentLocale) {
+    config.headers = config.headers ?? {};
+    config.headers["X-Locale"] = currentLocale;
+  }
+  return config;
+});
+
+/**
+ * Change la langue des réponses de l'API (fr, en, bm...). null : langue
+ * déterminée par le serveur (préférence de l'utilisateur, du tenant, navigateur).
+ */
+export function setApiLocale(locale) {
+  currentLocale = locale || null;
+  if (typeof document !== "undefined" && locale) {
+    document.documentElement.lang = locale;
+  }
+}
+
+export const getApiLocale = () => currentLocale;
+
 /**
  * Configure le client (baseURL, onUnauthorized, authBootstrapUrls...).
  * À appeler une fois au démarrage de l'application.

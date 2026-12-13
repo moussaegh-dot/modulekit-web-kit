@@ -228,6 +228,11 @@ export function useCrudEngine(
 
         });
 
+        // Corbeille (fonctionnalité "trash" de modulekit-core) : ?trashed=1
+        if (state.trashed) {
+            params.trashed = state.trashed;
+        }
+
         return params;
 
     }, [state, filters]);

@@ -15,6 +15,13 @@ export const authEndpoints = {
   changePassword: "/api/auth/password",
   verifyEmail: "/api/auth/email/verify/{id}/{hash}",
   resendVerification: "/api/auth/email/verification-notification",
+
+  // Double authentification et sessions (modulekit-core 0.4).
+  twoFactorChallenge: "/api/auth/two-factor-challenge",
+  twoFactor: "/api/auth/two-factor",
+  twoFactorConfirm: "/api/auth/two-factor/confirm",
+  twoFactorRecoveryCodes: "/api/auth/two-factor/recovery-codes",
+  sessions: "/api/auth/sessions",
 };
 
 export function configureAuthEndpoints(overrides = {}) {

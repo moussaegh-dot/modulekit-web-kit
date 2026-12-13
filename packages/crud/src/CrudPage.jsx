@@ -3,7 +3,10 @@ import CrudPagination from "./ui/pagination/CrudPagination";
 import TableRenderer from "./ui/table/TableRenderer";
 
 import { useCrudController } from "./hooks";
-import "./crud-page.css"
+import CrudFeatureBar from "./features/CrudFeatureBar.jsx";
+import { useCrudFeatures } from "./features/useCrudFeatures.jsx";
+import "./crud-page.css";
+import "./features/crud-features.css"
 export default function CrudPage({ page }) {
 
   const {
@@ -12,7 +15,11 @@ export default function CrudPage({ page }) {
     toolbar,
     grid,
     pagination,
+    engine,
+    refresh,
   } = useCrudController(page);
+
+  const features = useCrudFeatures({ page, engine, refresh });
 
   if (!grid) {
     return (
@@ -51,9 +58,15 @@ export default function CrudPage({ page }) {
         {...toolbar}
       />
 
-      <TableRenderer
-        grid={grid}
+      <CrudFeatureBar
+        {...features.bar}
       />
+
+      <TableRenderer
+        grid={features.decorateGrid(grid)}
+      />
+
+      {features.modals}
 
       <CrudPagination
         {...pagination}

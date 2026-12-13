@@ -1,7 +1,7 @@
 {
   "name": "modulekit-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.6.0",
   "description": "ModuleKit Web : kit front React/Vite piloté par manifeste, pendant de modulekit-core (Laravel).",
   "workspaces": [
     "packages/*",

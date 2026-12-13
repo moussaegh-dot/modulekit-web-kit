@@ -11,6 +11,7 @@ import {
 
 import {
     login as loginRequest,
+    twoFactorChallenge as twoFactorRequest,
     logout as logoutRequest,
     logoutAll as logoutAllRequest,
     register as registerRequest,
@@ -45,7 +46,12 @@ export function defaultMapUser(payload) {
         dashboardRoute: payload.dashboard_route ?? "/",
         photo_profil: user.photo_profil,
         // Vrai si l'adresse e-mail est vérifiée (accepte les noms de champ courants).
-        emailVerified: Boolean(user.email_verified ?? user.email_verifie ?? user.email_verified_at),
+        emailVerified: Boolean(payload.email_verified ?? user.email_verified ?? user.email_verifie ?? user.email_verified_at),
+        // Double authentification activée (modulekit-core 0.4).
+        twoFactor: Boolean(payload.two_factor),
+        // Impersonation en cours : id de l'administrateur d'origine (modulekit-core 0.6).
+        impersonatedBy: payload.impersonated_by ?? null,
+        locale: payload.locale ?? null,
     };
 }
 
@@ -83,6 +89,10 @@ export function AuthProvider({ children, mapUser = defaultMapUser }) {
     const [loading, setLoading] = useState(false);
 
     const [authLoading, setAuthLoading] = useState(false);
+
+    // Double authentification : null, ou { method: "totp" | "sms" } entre
+    // le mot de passe accepté et le code.
+    const [twoFactorPending, setTwoFactorPending] = useState(null);
 
     const [initialized, setInitialized] = useState(
         !!AuthState.getUser()
@@ -281,9 +291,17 @@ export function AuthProvider({ children, mapUser = defaultMapUser }) {
 
             try {
 
-                await loginRequest(
+                const result = await loginRequest(
                     credentials
                 );
+
+                // modulekit-core : mot de passe correct, code 2FA attendu.
+                if (result?.two_factor) {
+                    setTwoFactorPending({ method: result.method ?? "totp" });
+                    return null;
+                }
+
+                setTwoFactorPending(null);
 
                 return await loadUser(false);
 
@@ -304,6 +322,25 @@ export function AuthProvider({ children, mapUser = defaultMapUser }) {
         [loadUser]
     );
 
+
+    /**
+     * Deuxième étape de connexion : { code } ou { recovery_code }.
+     */
+    const completeTwoFactor = useCallback(
+        async (payload) => {
+            setAuthLoading(true);
+            try {
+                await twoFactorRequest(payload);
+                setTwoFactorPending(null);
+                return await loadUser(false);
+            } finally {
+                setAuthLoading(false);
+            }
+        },
+        [loadUser]
+    );
+
+    const cancelTwoFactor = useCallback(() => setTwoFactorPending(null), []);
 
     /*
     |--------------------------------------------------------------------------
@@ -462,6 +499,9 @@ export function AuthProvider({ children, mapUser = defaultMapUser }) {
             */
 
             login,
+            completeTwoFactor,
+            cancelTwoFactor,
+            twoFactorPending,
             logout,
             logoutAll,
             register: registerUser,
@@ -486,6 +526,9 @@ export function AuthProvider({ children, mapUser = defaultMapUser }) {
             getModulePermissions,
 
             login,
+            completeTwoFactor,
+            cancelTwoFactor,
+            twoFactorPending,
             logout,
             logoutAll,
             registerUser,
